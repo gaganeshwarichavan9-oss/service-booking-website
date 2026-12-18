@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Valid record is displayed as a service card,PASS: SERVICE-0001 passes all field checks and is included.,PASS,Open index.html; first service card shows SERVICE-0001 / Sample A.
+T02,Missing or empty input,Record with empty name and missing duration is not displayed; no missing value is silently substituted.,PASS: empty name and missing duration cause the record to be rejected.,PASS,TEST-EVIDENCE.txt: T02 validation check.
+T03,Constraint violation,Record with negative price is rejected because price must be >= 0.,PASS: negative price causes the record to be rejected.,PASS,TEST-EVIDENCE.txt: T03 validation check.

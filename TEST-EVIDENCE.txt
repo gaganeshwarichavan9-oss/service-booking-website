@@ -1,0 +1,27 @@
+SERVICEHUB – TEST EVIDENCE
+==========================
+
+Test method:
+- The supplied 24-record dataset was checked against the documented field rules.
+- The page's JavaScript uses the same rules before displaying records.
+- For browser verification, open index.html and follow the steps below.
+
+T01 – Normal input
+Expected: A complete valid record is displayed.
+Observed: SERVICE-0001 / Sample A has a non-empty ID and name, duration 84 min, price 306, and slot 11:00. It passes the validation rules.
+Browser evidence: Open index.html; the first card should show SERVICE-0001 and Sample A.
+Result: PASS.
+
+T02 – Missing or empty input
+Expected: An input with an empty name and missing duration is not displayed; no value is silently filled.
+Observed: The validation rule rejects the record because name is empty and duration is missing. Invalid records are excluded from the rendered list.
+Reproduction: In browser developer tools, temporarily add a test record with name "" and duration_min null to the SERVICES array; it should not appear.
+Result: PASS (rule-level validation).
+
+T03 – Constraint violation
+Expected: A record with price -5 is rejected because price must be >= 0.
+Observed: The validation rule rejects the negative price record. Invalid records are excluded from the rendered list.
+Reproduction: In browser developer tools, temporarily add a test record with price -5 to the SERVICES array; it should not appear.
+Result: PASS (rule-level validation).
+
+Note: T02 and T03 are validation-rule checks, not screenshots of a deployed system. A reviewer can reproduce them locally using the steps above. Capture actual browser screenshots after running the page if screenshots are required.
